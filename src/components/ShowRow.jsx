@@ -1,19 +1,22 @@
+
 import ShowCard from "./ShowCard";
 
-function ShowRow(props) {
+function ShowRow({ title, shows, onSelect }) {
   return (
-    <section>
-      <h2>{props.title}</h2>
+    <section className="show-section">
+      <h2>{title}</h2>
 
       <div className="shows-container">
-        {props.shows.map((show) => (
+        {shows.map((show) => (
           <ShowCard
             key={show.id}
+            show={show}
             title={show.title}
             genre={show.genre}
             year={show.year}
             rating={show.rating}
             poster={show.poster}
+            onSelect={onSelect}
           />
         ))}
       </div>

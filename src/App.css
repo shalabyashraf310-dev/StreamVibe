@@ -1,3 +1,29 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  background: #111;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -9,16 +35,25 @@
   z-index: 100;
 }
 
+.navbar h2 {
+  color: #e50914;
+  cursor: pointer;
+  margin: 0;
+}
+
 .navbar ul {
   display: flex;
+  align-items: center;
   gap: 30px;
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .navbar li {
   cursor: pointer;
-  transition: 0.3s;
   color: #fff;
+  transition: 0.3s ease;
 }
 
 .navbar li:hover {
@@ -26,21 +61,30 @@
   transform: scale(1.08);
 }
 
-.navbar h2 {
-  color: #e50914;
+.my-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
 }
 
-body {
-  margin: 0;
-  background: #111;
+.watchlist-count {
+  background: #e50914;
   color: white;
+  font-size: 12px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#root {
-  min-height: 100vh;
-  background: #111;
-}
+
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
   position: relative;
@@ -48,13 +92,12 @@ body {
   padding: 60px 5%;
   overflow: hidden;
 
-  background:
-    linear-gradient(
-      90deg,
-      #111 0%,
-      #191919 55%,
-      #111 100%
-    );
+  background: linear-gradient(
+    90deg,
+    #111 0%,
+    #191919 55%,
+    #111 100%
+  );
 }
 
 .hero-image {
@@ -71,6 +114,7 @@ body {
     transparent 0%,
     black 45%
   );
+
   mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -89,25 +133,6 @@ body {
   position: relative;
   z-index: 2;
 }
-
-.show-section {
-  background: transparent;
-  padding: 25px 40px;
-  margin: 0;
-}
-
-.shows-container {
-  background: transparent;
-}
-
-.show-card {
-  background: #202020;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-
-
 
 .hero h1 {
   font-size: 58px;
@@ -128,7 +153,37 @@ body {
 }
 
 
+/* =========================
+   GENRE FILTER
+========================= */
 
+.genre-filter {
+  display: flex;
+  gap: 12px;
+  padding: 20px 5%;
+  flex-wrap: wrap;
+}
+
+.genre-filter button {
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #333;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.genre-filter button:hover,
+.genre-filter button.active {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+
+/* =========================
+   SHOW SECTIONS
+========================= */
 
 section {
   padding: 20px 40px;
@@ -136,6 +191,12 @@ section {
 
 section h2 {
   margin-bottom: 15px;
+}
+
+.show-section {
+  background: transparent;
+  padding: 25px 40px;
+  margin: 0;
 }
 
 .shows-container {
@@ -151,19 +212,24 @@ section h2 {
   display: none;
 }
 
-.show-card {
-  flex: 0 0 180px;
-}
+
+/* =========================
+   SHOW CARDS
+========================= */
 
 .show-card {
+  flex: 0 0 180px;
   min-width: 180px;
   max-width: 180px;
+
   background: #222;
   color: white;
   padding: 10px;
   border-radius: 10px;
-  transition: transform 0.3s ease;
+  overflow: hidden;
+
   cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
 .show-card:hover {
@@ -187,11 +253,128 @@ section h2 {
   margin: 5px 0;
 }
 
+
+/* =========================
+   WATCHLIST
+========================= */
+
+#watchlist-section {
+  scroll-margin-top: 90px;
+}
+
+.empty-watchlist {
+  text-align: center;
+  color: #aaa;
+  padding: 30px 20px;
+}
+
+.empty-watchlist h2 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+
+/* =========================
+   MOVIE DETAILS MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  padding: 20px;
+}
+
+.show-modal {
+  position: relative;
+  display: flex;
+  gap: 25px;
+
+  background: #1c1c1c;
+  color: white;
+
+  padding: 25px;
+  border-radius: 12px;
+
+  width: 100%;
+  max-width: 700px;
+  max-height: 85vh;
+
+  overflow-y: auto;
+}
+
+.show-modal img {
+  width: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.modal-info {
+  flex: 1;
+}
+
+.modal-info h2 {
+  margin-top: 10px;
+}
+
+.modal-description {
+  line-height: 1.7;
+  color: #ccc;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+
+  font-size: 28px;
+  background: none;
+  color: white;
+  border: none;
+
+  cursor: pointer;
+}
+
+.modal-info button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.watchlist-button {
+  background: #e50914;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  transition: background 0.3s ease;
+}
+
+.watchlist-button:hover {
+  background: #b80710;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
 .footer {
   width: 100%;
   padding: 30px 20px;
   margin-top: 50px;
   text-align: center;
+
   background: #111;
   border-top: 1px solid #252525;
 }
@@ -206,4 +389,106 @@ section h2 {
 
 .footer p:hover {
   color: #e50914;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .navbar ul {
+    gap: 15px;
+  }
+
+  .hero {
+    min-height: 430px;
+    padding: 45px 5%;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-image {
+    width: 65%;
+    opacity: 0.8;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  .show-section {
+    padding: 20px;
+  }
+
+  .show-card {
+    flex-basis: 160px;
+    min-width: 160px;
+    max-width: 160px;
+  }
+
+  .show-card img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar ul {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-image {
+    width: 80%;
+    opacity: 0.65;
+  }
+
+  .genre-filter {
+    padding: 15px 20px;
+    gap: 8px;
+  }
+
+  .genre-filter button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .show-modal {
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px 20px;
+  }
+
+  .show-modal img {
+    width: 180px;
+    max-height: 250px;
+  }
+
+  .modal-info {
+    width: 100%;
+  }
 }

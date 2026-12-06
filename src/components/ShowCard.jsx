@@ -1,15 +1,20 @@
-function ShowCard(props) {
+
+function ShowCard({ show, onSelect }) {
   return (
-    <div className="show-card">
-      <img src={props.poster} alt={props.title} />
+    <div
+      className="show-card"
+      onClick={() => onSelect(show)}
+    >
+      <img
+        src={show.poster}
+        alt={show.title}
+        loading="lazy"
+      />
 
-      <h3>{props.title}</h3>
-
-      <p>{props.genre}</p>
-
-      <p>{props.year}</p>
-
-      <p>⭐ {props.rating}</p>
+      <h3>{show.title}</h3>
+      <p>{show.genre}</p>
+      <p>{show.year}</p>
+      <p>⭐ {show.rating}</p>
     </div>
   );
 }
