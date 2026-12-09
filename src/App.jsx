@@ -1,52 +1,101 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
 import "./App.css";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ShowRow from "./components/ShowRow";
-import ShowModal from "./components/ShowModal";
 import Footer from "./components/footer";
+import ShowPage from "./components/ShowPage";
 
-import shows from "./data/shows";
-
-function App() {
+function Home({
+  shows,
+  loading,
+  error,
+  watchlist,
+  toggleWatchlist,
+}) {
   const [selectedGenre, setSelectedGenre] = useState("All");
-  const [selectedShow, setSelectedShow] = useState(null);
-  const [watchlist, setWatchlist] = useState([]);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
 
   const genres = [
     "All",
-    "Action",
-    "Comedy",
     "Drama",
-    "Sci-Fi",
-    "Animation",
+    "Comedy",
+    "Action",
+    "Science-Fiction",
     "Horror",
     "Fantasy",
+    "Romance",
+    "Thriller",
+    "Adventure",
+    "Anime",
   ];
 
-  // Filter movies by genre
+  async function handleSearch(event) {
+    event.preventDefault();
+
+    const query = searchTerm.trim();
+
+    if (!query) {
+      setSearchResults([]);
+      setHasSearched(false);
+      setSearchError("");
+      return;
+    }
+
+    try {
+      setSearchLoading(true);
+      setSearchError("");
+      setHasSearched(true);
+
+      const response = await fetch(
+        `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Search failed");
+      }
+
+      const data = await response.json();
+
+      setSearchResults(
+        data.map((item) => item.show)
+      );
+    } catch (err) {
+      setSearchError(err.message);
+      setSearchResults([]);
+    } finally {
+      setSearchLoading(false);
+    }
+  }
+
   const filteredShows =
     selectedGenre === "All"
       ? shows
-      : shows.filter((show) => show.genre === selectedGenre);
+      : shows.filter((show) =>
+          show.genres?.includes(selectedGenre)
+        );
 
-  // Get movies from watchlist
-  const watchlistShows = shows.filter((show) =>
-    watchlist.includes(show.id)
+  const watchlistShows = [
+    ...shows,
+    ...searchResults,
+  ].filter(
+    (show, index, array) =>
+      watchlist.includes(show.id) &&
+      array.findIndex((item) => item.id === show.id) === index
   );
-
-  // Add or remove movies
-  function toggleWatchlist(showId) {
-    setWatchlist((currentWatchlist) => {
-      if (currentWatchlist.includes(showId)) {
-        return currentWatchlist.filter((id) => id !== showId);
-      }
-
-      return [...currentWatchlist, showId];
-    });
-  }
 
   return (
     <>
@@ -58,23 +107,57 @@ function App() {
         video="/Spider-Man- Brand New Day (2026) 4K - THE FULL HULK FIGHT!!! (3-9) - Movieclips.mp4"
       />
 
-      {/* My Watchlist */}
+      {/* Search */}
+      <section className="search-section">
+        <h2>Search Shows</h2>
+
+        <form onSubmit={handleSearch}>
+          <input
+            type="text"
+            placeholder="Search for a show..."
+            value={searchTerm}
+            onChange={(event) =>
+              setSearchTerm(event.target.value)
+            }
+          />
+
+          <button type="submit" disabled={searchLoading}>
+            {searchLoading ? "Searching..." : "Search"}
+          </button>
+        </form>
+
+        {searchLoading && <p>Searching...</p>}
+
+        {searchError && <p>{searchError}</p>}
+
+        {hasSearched && !searchLoading && !searchError && (
+          searchResults.length > 0 ? (
+            <ShowRow
+              title={`Search Results (${searchResults.length})`}
+              shows={searchResults}
+            />
+          ) : (
+            <p>No shows found.</p>
+          )
+        )}
+      </section>
+
+      {/* Watchlist */}
       <section id="watchlist-section">
         {watchlistShows.length > 0 ? (
           <ShowRow
             title="My Watchlist"
             shows={watchlistShows}
-            onSelect={setSelectedShow}
           />
         ) : (
           <div className="empty-watchlist">
             <h2>My Watchlist</h2>
-            <p>Your Watchlist is empty. Add movies you want to watch!</p>
+            <p>Your Watchlist is empty.</p>
           </div>
         )}
       </section>
 
-      {/* Genre Filters */}
+      {/* Genres */}
       <div className="genre-filter">
         {genres.map((genre) => (
           <button
@@ -87,27 +170,110 @@ function App() {
         ))}
       </div>
 
-      {/* Movies */}
+      {/* All Shows */}
       <div id="movies-section">
-        <ShowRow
-          title={selectedGenre === "All" ? "All Shows" : selectedGenre}
-          shows={filteredShows}
-          onSelect={setSelectedShow}
-        />
-      </div>
+        {loading && <p>Loading shows...</p>}
 
-      {/* Movie Details */}
-      {selectedShow && (
-        <ShowModal
-          show={selectedShow}
-          onClose={() => setSelectedShow(null)}
-          isInWatchlist={watchlist.includes(selectedShow.id)}
-          onToggleWatchlist={() => toggleWatchlist(selectedShow.id)}
-        />
-      )}
+        {error && (
+          <p className="error-message">{error}</p>
+        )}
+
+        {!loading && !error && (
+          <ShowRow
+            title={
+              selectedGenre === "All"
+                ? "All Shows"
+                : selectedGenre
+            }
+            shows={filteredShows}
+          />
+        )}
+      </div>
 
       <Footer />
     </>
+  );
+}
+
+function App() {
+  const [shows, setShows] = useState([]);
+  const [watchlist, setWatchlist] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchShows() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          "https://api.tvmaze.com/shows"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch shows");
+        }
+
+        const data = await response.json();
+
+        setShows(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchShows();
+  }, []);
+
+  function toggleWatchlist(showId) {
+    setWatchlist((currentWatchlist) => {
+      if (currentWatchlist.includes(showId)) {
+        return currentWatchlist.filter(
+          (id) => id !== showId
+        );
+      }
+
+      return [...currentWatchlist, showId];
+    });
+  }
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              shows={shows}
+              loading={loading}
+              error={error}
+              watchlist={watchlist}
+              toggleWatchlist={toggleWatchlist}
+            />
+          }
+        />
+
+        <Route
+          path="/show/:id"
+          element={
+            <>
+              <Navbar watchlistCount={watchlist.length} />
+
+              <ShowPage
+                watchlist={watchlist}
+                onToggleWatchlist={toggleWatchlist}
+              />
+
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

@@ -1,4 +1,6 @@
+
 import spiderMan from "../assets/spider_man_PNG76.png";
+
 function Hero(props) {
   return (
     <section className="hero">
@@ -7,8 +9,14 @@ function Hero(props) {
 
         <p>{props.description}</p>
 
-        <video controls>
+        <video
+          controls
+          preload="metadata"
+          playsInline
+        >
           <source src={props.video} type="video/mp4" />
+
+          Your browser does not support video playback.
         </video>
       </div>
 

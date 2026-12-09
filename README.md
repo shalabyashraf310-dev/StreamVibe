@@ -1,85 +1,58 @@
-# StreamVibe 🎬
 
-**StreamVibe** is a modern and interactive movie streaming platform inspired by Netflix, built using React.js and Vite.
+# 🎬 StreamVibe
 
-Explore movies, filter them by genre, view movie details, and create your own watchlist.
+An interactive TV show discovery platform built with React.
 
 ## ✨ Features
 
-- 🎥 Modern and responsive user interface.
-- 🦸 Featured Hero section.
-- 🎬 Dynamic movie cards and horizontal content rows.
-- 🔎 Filter movies by genre (Action, Comedy, Drama, Sci-Fi, Horror, Fantasy, and Animation).
-- 📖 Movie details modal with title, poster, genre, year, rating, and description.
-- ⭐ Personal Watchlist to add and remove movies.
-- 🔢 Dynamic Watchlist counter in the navigation bar.
-- 🖱️ Close the movie details modal by clicking outside or pressing Escape.
-- 📱 Responsive design for different screen sizes.
+- Fetch live TV shows using the TVMaze API.
+- Search for TV shows.
+- Filter shows by genre.
+- View detailed information about each show.
+- Add and remove shows from your Watchlist.
+- Navigate between pages using React Router.
+- Responsive user interface.
+- Loading and error states.
 
-## 🛠️ Technologies Used
+## 🛠️ Technologies
 
-- React.js
-- JavaScript (ES6+)
-- CSS3
+- React
+- JavaScript
+- CSS
+- React Router DOM
+- TVMaze API
 - Vite
-- React Hooks (`useState`, `useEffect`)
 
-## 🚀 Getting Started
+## 🚀 Installation
 
-Follow these steps to run the project locally.
-
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/shalabyashraf310-dev/StreamVibe.git
 ```
 
-### 2. Navigate to the project folder
+Navigate to the project folder:
 
 ```bash
 cd StreamVibe
 ```
 
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Start the development server
+Run the development server:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to view the application.
+## 🌐 API
 
-## 📂 Project Structure
-
-```text
-src/
-├── assets/
-├── components/
-│   ├── Navbar.jsx
-│   ├── Hero.jsx
-│   ├── ShowCard.jsx
-│   ├── ShowRow.jsx
-│   ├── ShowModal.jsx
-│   └── footer.jsx
-├── data/
-│   └── shows.js
-├── App.jsx
-├── App.css
-├── index.css
-└── main.jsx
-```
+Data provided by [TVMaze API](https://www.tvmaze.com/api).
 
 ## 👨‍💻 Developer
 
-**Ashraf Shalaby**
-
-GitHub: [@shalabyashraf310-dev](https://github.com/shalabyashraf310-dev)
-
----
-
-Built with using React.js and Vite.
+Developed by Ashraf Shalaby.

@@ -1,21 +1,35 @@
 
-function ShowCard({ show, onSelect }) {
+import { Link } from "react-router-dom";
+
+function ShowCard({ show }) {
   return (
-    <div
+    <Link
+      to={`/show/${show.id}`}
       className="show-card"
-      onClick={() => onSelect(show)}
     >
       <img
-        src={show.poster}
-        alt={show.title}
+        src={
+          show.image?.medium ||
+          "/placeholder.png"
+        }
+        alt={show.name}
         loading="lazy"
       />
 
-      <h3>{show.title}</h3>
-      <p>{show.genre}</p>
-      <p>{show.year}</p>
-      <p>⭐ {show.rating}</p>
-    </div>
+      <h3>{show.name}</h3>
+
+      <p>
+        {show.genres?.join(" • ") || "Unknown Genre"}
+      </p>
+
+      <p>
+        {show.premiered?.slice(0, 4) || "Unknown Year"}
+      </p>
+
+      <p>
+        ⭐ {show.rating?.average ?? "Not Rated"}
+      </p>
+    </Link>
   );
 }
 

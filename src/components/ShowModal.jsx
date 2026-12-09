@@ -21,6 +21,23 @@ function ShowModal({
     };
   }, [onClose]);
 
+  const image =
+    show.image?.original ||
+    show.image?.medium ||
+    "/placeholder.png";
+
+  const genres = show.genres?.join(", ") || "Unknown";
+
+  const year = show.premiered
+    ? show.premiered.slice(0, 4)
+    : "Unknown";
+
+  const rating = show.rating?.average ?? "Not Rated";
+
+  const summary = show.summary
+    ? show.summary.replace(/<[^>]+>/g, "")
+    : "No description available.";
+
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
@@ -35,17 +52,19 @@ function ShowModal({
           ×
         </button>
 
-        <img src={show.poster} alt={show.title} />
+        <img src={image} alt={show.name} />
 
         <div className="modal-info">
-          <h2>{show.title}</h2>
+          <h2>{show.name}</h2>
 
-          <p>Genre: {show.genre}</p>
-          <p>Year: {show.year}</p>
-          <p>⭐ {show.rating}</p>
+          <p>Genre: {genres}</p>
+
+          <p>Year: {year}</p>
+
+          <p>⭐ {rating}</p>
 
           <p className="modal-description">
-            {show.description}
+            {summary}
           </p>
 
           <button

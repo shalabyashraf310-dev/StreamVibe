@@ -11,11 +11,6 @@ function ShowRow({ title, shows, onSelect }) {
           <ShowCard
             key={show.id}
             show={show}
-            title={show.title}
-            genre={show.genre}
-            year={show.year}
-            rating={show.rating}
-            poster={show.poster}
             onSelect={onSelect}
           />
         ))}
